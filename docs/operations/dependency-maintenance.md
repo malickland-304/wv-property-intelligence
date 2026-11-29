@@ -54,10 +54,13 @@ How to clear `npm audit` advisories in `api/` without crossing the governance li
 > not part of a lockfile-only fix. In #156 it was left open and written up in the PR.
 
 > ⚠️ Phil approved that downgrade on 2026-11-29: `nodemon` is now an exact pin, `3.1.11`
-> (`api/package.json`), which resolves `minimatch` 3.1.5 and `brace-expansion` 1.1.22, both
-> patched. It stays exact so `npm update` or a Dependabot bump can't pull 3.1.12+ (and
-> `minimatch` 10.x) back in. Unpin only when a nodemon release depends on `minimatch`
-> `>=11.0.1`; check with `npm view nodemon@latest dependencies.minimatch`.
+> (`api/package.json:37`), which resolves `minimatch` 3.1.5 and `brace-expansion` 1.1.22,
+> both patched. The exact pin stops `npm update` from moving it back to 3.1.12+ (and
+> `minimatch` 10.x). It does **not** stop a PR that edits the pin, from a person or from
+> Dependabot, so run `npm audit` on any nodemon bump before merging it. (`.github/dependabot.yml`
+> has no npm version-update entry today, so only Dependabot security updates touch `api/`.)
+> Unpin only when a nodemon release depends on `minimatch` `>=11.0.1`; check with
+> `npm view nodemon@latest dependencies.minimatch`.
 
 > ⚠️ The Docker image installs with `npm ci --omit=dev` (`api/Dockerfile:6`), so
 > advisories reached only through `nodemon` (dev) never ship. Report both
