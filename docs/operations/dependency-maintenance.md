@@ -2,7 +2,7 @@
 title: Dependency maintenance (api/)
 type: operation
 created: 2026-11-16
-updated: 2026-11-16
+updated: 2026-11-29
 sources:
   - code: api/package.json
   - code: api/package-lock.json
@@ -52,6 +52,12 @@ How to clear `npm audit` advisories in `api/` without crossing the governance li
 > apply a downgrade like the nodemon one above. A downgrade means asking for the exact
 > older version, and pinning an older dev tool is a dependency change for Phil to approve,
 > not part of a lockfile-only fix. In #156 it was left open and written up in the PR.
+
+> ⚠️ Phil approved that downgrade on 2026-11-29: `nodemon` is now an exact pin, `3.1.11`
+> (`api/package.json`), which resolves `minimatch` 3.1.5 and `brace-expansion` 1.1.22, both
+> patched. It stays exact so `npm update` or a Dependabot bump can't pull 3.1.12+ (and
+> `minimatch` 10.x) back in. Unpin only when a nodemon release depends on `minimatch`
+> `>=11.0.1`; check with `npm view nodemon@latest dependencies.minimatch`.
 
 > ⚠️ The Docker image installs with `npm ci --omit=dev` (`api/Dockerfile:6`), so
 > advisories reached only through `nodemon` (dev) never ship. Report both
