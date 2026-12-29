@@ -5,6 +5,26 @@
 
 ---
 
+## 2026-12-28 — Claude (policy wording: answer the 3 open review threads on PR #165)
+
+### Objective
+Make the draft policy text match what the code does, per the 3 unresolved Codex findings on PR #165.
+
+### Changes Made
+- `app/privacy.html` — names the n8n inquiry-intake tool as a service provider (`api/services/inquiryForward.js`); the Cookies section now says Google Analytics and the Meta Pixel are built in but off, and what they would do if switched on.
+- `app/terms.html` — consent now covers forms with a separate text-message checkbox (`/37-advent`), where leaving it unchecked means no SMS consent.
+- Both pages: "Last updated" date.
+
+### Verification (Truthfulness Rule applies)
+- `node tests/http-smoke.test.js` → 16 passed, 0 failed. `node tests/verify-security-fixes.test.js` → PASSED.
+- Live `https://malickland.net/api/config` → `gaId: null`, `pixelId: null`. Live `/privacy` and `/terms` → 404 (not deployed yet).
+- `bash scripts/preflight.sh` → NOT RUN as a whole (sandbox). CI is the proof.
+
+### Remaining Risks
+Still a draft: Phil and Sheila must approve the wording before merge. Not lawyer-reviewed.
+
+---
+
 ## 2026-11-18 — Claude (privacy policy and SMS terms pages)
 
 ### Objective
