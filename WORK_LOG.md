@@ -5,6 +5,30 @@
 
 ---
 
+## 2026-12-28 — Claude (clear the semver ReDoS advisory in api/)
+
+### Objective
+Clear GHSA-rfgr-cjwv-66j6 (moderate, ReDoS in `semver` range parsing, `>=7.0.0 <7.8.6`), the only `npm audit` finding in `api/`. It reaches production through `sharp` and `better-sqlite3`.
+
+### Changes Made
+- `api/package-lock.json` — `semver` 7.8.5 → 7.8.6 with `npm update semver` (the documented routine). `api/package.json` unchanged.
+- `PROJECT_STATE.md` — new npm audit row.
+
+### Verification (Truthfulness Rule applies)
+Node v22.22.3, macOS (CI covers Node 24).
+- `npm audit` and `npm audit --omit=dev`: 1 moderate before, 0 after.
+- `npm audit signatures` → 174 packages have verified registry signatures.
+- `node --check` on the 5 files in `AGENTS.md` → OK. All 14 files in `tests/` → exit 0.
+- `bash scripts/preflight.sh` → NOT RUN as a whole (the agent sandbox blocks `mktemp -d`). CI is the proof.
+
+### Remaining Risks
+Production keeps `semver` 7.8.5 until Phil approves a deploy. The input is developer-controlled version ranges, so practical exposure is low.
+
+### Rollback
+`git revert` the merge commit.
+
+---
+
 ## 2026-11-29 — Claude (pin dev-only nodemon to 3.1.11 to clear the minimatch advisory)
 
 ### Objective
